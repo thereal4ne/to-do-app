@@ -1,0 +1,27 @@
+services:
+  web:
+    build: .
+    ports:
+      - "${HOST_PORT:-8002}:8000"
+    environment:
+      DATABASE_URL: postgresql://quicknotes:quicknotes@db:5432/quicknotes
+      SECRET_KEY: ${SECRET_KEY:-local-development-secret-change-me}
+      PORT: 8000
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: quicknotes
+      POSTGRES_USER: quicknotes
+      POSTGRES_PASSWORD: quicknotes
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quicknotes -d quicknotes"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  postgres_data:

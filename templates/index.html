@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>QuickNotes — a little space for your thoughts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="QuickNotes home"><span class="brand-mark">q</span><span>quicknotes</span></a>
+      <div id="account-bar" class="account-bar hidden">
+        <span class="avatar" id="avatar">Q</span><span id="welcome">Hello</span>
+        <button class="button button-quiet" id="logout-button" type="button">Log out <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section id="auth-view" class="auth-layout hidden">
+        <div class="intro">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR MIND, UNCLUTTERED</div>
+          <h1>Make room for<br><em>good thoughts.</em></h1>
+          <p>A simple, calm place to catch the little things you don’t want to forget.</p>
+          <div class="scribble" aria-hidden="true">✳</div>
+          <div class="intro-note"><span>✦</span> Small notes. Clear mind.</div>
+        </div>
+        <div class="auth-card">
+          <div class="card-heading"><span class="tiny-kicker">WELCOME TO YOUR SPACE</span><h2 id="auth-title">Good to have you back.</h2><p id="auth-subtitle">Pick up right where your thoughts left off.</p></div>
+          <div class="tabs" role="tablist"><button class="tab active" data-mode="login" role="tab" aria-selected="true">Log in</button><button class="tab" data-mode="register" role="tab" aria-selected="false">Create account</button></div>
+          <form id="auth-form">
+            <label for="username">Username</label><input id="username" name="username" autocomplete="username" placeholder="Your username" required>
+            <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required>
+            <div id="auth-message" class="message" role="alert"></div>
+            <button class="button button-primary full" type="submit"><span id="auth-submit">Log in</span><span aria-hidden="true">→</span></button>
+          </form>
+          <p class="privacy-note"><span>◈</span> Your notes are private and belong to you.</p>
+        </div>
+      </section>
+
+      <section id="notes-view" class="notes-view hidden">
+        <div class="board-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL SPACE</div><h1>Your <em>notes.</em></h1><p>Keep the things worth remembering close.</p></div>
+          <div id="db-badge" class="db-badge" aria-live="polite"><span class="status-dot"></span><span id="db-status">Checking connection</span></div>
+        </div>
+        <div class="board-grid">
+          <aside class="composer card-surface"><div class="section-label"><span class="section-icon">＋</span> A NEW THOUGHT</div>
+            <form id="note-form"><label for="note-title">What’s on your mind?</label><textarea id="note-title" maxlength="240" rows="4" placeholder="Jot down a thought, a reminder, an idea…" required></textarea>
+              <div class="form-bottom"><label for="note-tag" class="visually-hidden">Tag</label><input id="note-tag" maxlength="32" placeholder="Add a tag" value="general"><button class="button button-primary" type="submit">Save note <span aria-hidden="true">→</span></button></div>
+              <div id="note-message" class="message" role="alert"></div>
+            </form>
+            <div class="composer-tip"><span>✦</span> It doesn’t have to be perfect. Just get it down.</div>
+          </aside>
+          <section class="notes-column"><div class="notes-toolbar"><div><div class="section-label">YOUR COLLECTION</div><div class="notes-count" id="notes-count">Your notes <span>0</span></div></div><span class="sort-label">Newest first&nbsp; ↓</span></div><div id="notes-list" class="notes-list"></div></section>
+        </div>
+        <footer class="board-footer"><span>Made for a little more headspace.</span><span>QUICKNOTES <b>✳</b></span></footer>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
