@@ -32,9 +32,9 @@
         <div class="auth-card">
           <div class="card-heading"><span class="tiny-kicker">WELCOME TO YOUR SPACE</span><h2 id="auth-title">Good to have you back.</h2><p id="auth-subtitle">Pick up right where your thoughts left off.</p></div>
           <div class="tabs" role="tablist"><button class="tab active" data-mode="login" role="tab" aria-selected="true">Log in</button><button class="tab" data-mode="register" role="tab" aria-selected="false">Create account</button></div>
-          <form id="auth-form">
+          <form id="auth-form" autocomplete="off">
             <label for="username">Username</label><input id="username" name="username" autocomplete="username" placeholder="Your username" required>
-            <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required>
+            <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="off" placeholder="At least 8 characters" required>
             <div id="auth-message" class="message" role="alert"></div>
             <button class="button button-primary full" type="submit"><span id="auth-submit">Log in</span><span aria-hidden="true">→</span></button>
           </form>

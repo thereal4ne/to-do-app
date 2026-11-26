@@ -1,6 +1,7 @@
 const authView = document.querySelector('#auth-view');
 const notesView = document.querySelector('#notes-view');
 const accountBar = document.querySelector('#account-bar');
+const authForm = document.querySelector('#auth-form');
 let authMode = 'login';
 
 async function api(path, options = {}) {
@@ -21,6 +22,8 @@ function showMessage(id, text = '') {
 }
 
 function showApp(user) {
+  // Do not keep credentials in the hidden form after authentication.
+  authForm.reset();
   authView.classList.add('hidden');
   notesView.classList.remove('hidden');
   accountBar.classList.remove('hidden');
@@ -31,6 +34,12 @@ function showApp(user) {
 }
 
 function showAuth() {
+  // Logout returns to a fresh form instead of leaving the prior password in
+  // the page's DOM, where it could be exposed by a shared device or screen.
+  authForm.reset();
+  document.querySelector('#password').value = '';
+  document.querySelector('#password').autocomplete = 'off';
+  showMessage('auth-message');
   notesView.classList.add('hidden');
   accountBar.classList.add('hidden');
   authView.classList.remove('hidden');
@@ -47,13 +56,13 @@ function setMode(mode) {
   document.querySelector('#auth-title').textContent = register ? 'Let’s make it yours.' : 'Good to have you back.';
   document.querySelector('#auth-subtitle').textContent = register ? 'Create an account and start collecting your thoughts.' : 'Pick up right where your thoughts left off.';
   document.querySelector('#auth-submit').textContent = register ? 'Create account' : 'Log in';
-  document.querySelector('#password').autocomplete = register ? 'new-password' : 'current-password';
+  document.querySelector('#password').autocomplete = register ? 'new-password' : 'off';
   showMessage('auth-message');
 }
 
 document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => setMode(tab.dataset.mode)));
 
-document.querySelector('#auth-form').addEventListener('submit', async event => {
+authForm.addEventListener('submit', async event => {
   event.preventDefault();
   const button = event.currentTarget.querySelector('button[type="submit"]');
   button.disabled = true;
