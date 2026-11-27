@@ -118,12 +118,13 @@ function escapeHtml(value) {
 
 document.querySelector('#note-form').addEventListener('submit', async event => {
   event.preventDefault();
+  const form = event.currentTarget;
   const title = document.querySelector('#note-title').value.trim();
   const tag = document.querySelector('#note-tag').value.trim() || 'general';
   if (!title) { showMessage('note-message', 'Write a little something first.'); return; }
   try {
     await api('/api/notes', { method: 'POST', body: JSON.stringify({ title, tag }) });
-    event.currentTarget.reset();
+    form.reset();
     document.querySelector('#note-tag').value = 'general';
     showMessage('note-message');
     loadNotes();
